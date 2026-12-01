@@ -3,9 +3,11 @@ using AdsAppView.DTO;
 using Newtonsoft.Json;
 using System.Collections;
 using UnityEngine.Networking;
+using UnityEngine.Scripting;
 
 namespace AdsAppView.Utility
 {
+    [Preserve]
     public class UpdateService
     {
         private readonly AdsAppAPI _api;

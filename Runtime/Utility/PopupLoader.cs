@@ -1,11 +1,13 @@
-using UnityEngine;
-using UnityEngine.UI;
 using System.Collections;
 using AdsAppView.Program;
+using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.Scripting;
+using UnityEngine.UI;
 
 namespace AdsAppView.Utility
 {
+    [Preserve]
     public class PopupLoader : MonoBehaviour
     {
         [SerializeField] private Boot _boot;

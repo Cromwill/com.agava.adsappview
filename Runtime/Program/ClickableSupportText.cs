@@ -1,12 +1,13 @@
-using TMPro;
 using System;
+using TMPro;
 using UnityEngine;
-using System.Collections;
 using AdsAppView.Utility;
+using UnityEngine.Scripting;
 using UnityEngine.EventSystems;
 
 namespace AdsAppView.Program
 {
+    [Preserve]
     public class ClickableSupportText : MonoBehaviour, IPointerClickHandler
     {
         [SerializeField] private TMP_Text _tmpText;

@@ -1,9 +1,11 @@
 using UnityEngine;
 using UnityEngine.UI;
 using AdsAppView.Utility;
+using UnityEngine.Scripting;
 
 namespace AdsAppView.Program
 {
+    [Preserve]
     public class LandscapeUpdatePopup : MonoBehaviour
     {
         [SerializeField] private Button _downloadButton;

@@ -1,9 +1,11 @@
 using UnityEngine;
 using AdsAppView.Utility;
+using UnityEngine.Scripting;
 using System.Collections.Generic;
 
 namespace AdsAppView.Program
 {
+    [Preserve]
     public class AppUpdatePresenter : MonoBehaviour
     {
         [SerializeField] private PortraitUpdatePopup _portraitUpdatePopup;
