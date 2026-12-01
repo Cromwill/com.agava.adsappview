@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections;
-using System.Collections.Generic;
 using System.Threading.Tasks;
 using AdsAppView.DTO;
 using AdsAppView.Utility;
@@ -61,6 +60,8 @@ namespace AdsAppView.Program
 
         public static Boot Instance { get; private set; }
 
+        public event Action PluginInited;
+
         private IEnumerator Start()
         {
             if (_buildVersionHolder == null)
@@ -105,8 +106,6 @@ namespace AdsAppView.Program
                     yield break;
                 }
 
-                _loadingBarPresenter.Activate();
-
                 yield return _advertisementBoot.Construct(vip: false, _buildVersionHolder.BundleId, _buildVersionHolder.StoreName.ToString(), Application.identifier, Platform, Links.Instance.Privacy);
             }
             else
@@ -131,6 +130,8 @@ namespace AdsAppView.Program
                     if (_advertisementBoot.AdvertisementController.WaitConcernPolicy && _advertisementBoot.AdvertisementController.PolicyAccepted == false)
                         yield return new WaitUntil(() => _advertisementBoot.AdvertisementController.AgreementClosed);
 
+                    PluginInited?.Invoke();
+                    _loadingBarPresenter.Activate();
                     _loadingBarPresenter.ForceLoad();
                     yield return new WaitUntil(() => _loadingBarPresenter.ForceLoaded);
                     _loadingBarPresenter.Deactivate();
@@ -139,6 +140,8 @@ namespace AdsAppView.Program
                 }
                 else if (_preloadService.IsPluginAvailable)
                 {
+                    PluginInited?.Invoke();
+                    _loadingBarPresenter.Activate();
                     yield return Initialize(vip);
                 }
             }
