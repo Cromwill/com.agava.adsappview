@@ -6,9 +6,11 @@ using AdsAppView.Utility;
 using KinDzaDzaGames.AdvertisementPlugin;
 using Newtonsoft.Json;
 using UnityEngine;
+using UnityEngine.Scripting;
 
 namespace AdsAppView.Program
 {
+    [Preserve]
     public class Boot : MonoBehaviour
     {
         private const float DelayWhileAuthPluginInit = 10f;
