@@ -110,17 +110,17 @@ namespace AdsAppView.Utility
             }
         }
 
-        public async Task<Response> GetUpdatePopupInfo(Request request)
+        public async Task<Response> GetUpdatePopupInfo(string apiName, string key)
         {
-            string path = $"{GetHttpPath(request.api_name, api: true)}";
+            string path = $"{GetHttpPath(apiName, apiData: key, api: true)}";
             OnTryConnecting(path);
 
-            using (UnityWebRequest webRequest = CreateWebRequest(path, RequestType.GET, null, request.body))
+            using (UnityWebRequest webRequest = CreateWebRequest(path, RequestType.GET))
             {
                 webRequest.SendWebRequest();
 
                 await WaitProccessing(webRequest);
-                TryShowRequestInfo(webRequest, request.api_name);
+                TryShowRequestInfo(webRequest, apiName);
 
                 string body = webRequest.downloadHandler.text;
                 return new Response(webRequest.result, webRequest.result.ToString(), body, false, null);

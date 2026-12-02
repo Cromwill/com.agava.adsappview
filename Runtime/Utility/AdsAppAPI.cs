@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Net.Http;
 using System.Threading.Tasks;
 using AdsAppView.DTO;
 using Newtonsoft.Json;
@@ -101,17 +102,10 @@ namespace AdsAppView.Utility
             return await _webClient.GetAppSettings(request);
         }
 
-        public async Task<Response> GetUpdatePopupInfo(string body)
+        public async Task<Response> GetUpdatePopupInfo(string body, string store)
         {
             EnsureInitialize();
-
-            var request = new Request()
-            {
-                api_name = "UpdateApp/get-config",
-                body = body,
-            };
-
-            return await _webClient.GetUpdatePopupInfo(request);
+            return await _webClient.GetUpdatePopupInfo($"UpdateApp/{body}", store);
         }
 
         /// <summary>

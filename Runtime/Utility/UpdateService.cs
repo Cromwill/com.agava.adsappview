@@ -40,7 +40,7 @@ namespace AdsAppView.Utility
                 store_id = _storeName.ToString(),
             });
 
-            var updateInfoResponse = await _api.GetUpdatePopupInfo(json);
+            var updateInfoResponse = await _api.GetUpdatePopupInfo(Application.identifier, _storeName.ToString());
 
             if (updateInfoResponse.statusCode == UnityWebRequest.Result.Success)
             {
