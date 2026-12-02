@@ -28,6 +28,9 @@ namespace AdsAppView.Utility
 
         public IEnumerator Preparing()
         {
+            yield return new WaitUntil(() => _api.Initialized);
+            yield return null;
+
             GetUpdateAppInfo();
             yield return new WaitUntil(() => _isEndPrepare);
         }
@@ -47,10 +50,10 @@ namespace AdsAppView.Utility
                 else
                 {
                     UpdateAppInfo appLinks = JsonConvert.DeserializeObject<UpdateAppInfo>(updateInfoResponse.body);
-#if UNITY_EDITOR
+
                     Debug.Log($"<color=yellow>Update service:</color> AppId - {appLinks.app_id}, store_id - {appLinks.store_id}\n" +
                         $"update_bundle - {appLinks.update_bundle},  store_link - {appLinks.store_link}");
-#endif
+
                     AppLinkInStore = appLinks.store_link;
                     NeedUpdateApp = _bundlIdVersion < appLinks.update_bundle;
                 }
