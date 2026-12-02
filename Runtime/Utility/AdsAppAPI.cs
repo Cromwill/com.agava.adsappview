@@ -102,10 +102,17 @@ namespace AdsAppView.Utility
             return await _webClient.GetAppSettings(request);
         }
 
-        public async Task<Response> GetUpdatePopupInfo(string body, string store)
+        public async Task<Response> GetUpdatePopupInfo(string controllerName, string apiName, AppData appData)
         {
             EnsureInitialize();
-            return await _webClient.GetUpdatePopupInfo($"UpdateApp/{body}", store);
+
+            var request = new Request()
+            {
+                api_name = controllerName + "/" + apiName,
+                body = JsonConvert.SerializeObject(appData),
+            };
+
+            return await _webClient.GetUpdatePopupInfo(request);
         }
 
         /// <summary>

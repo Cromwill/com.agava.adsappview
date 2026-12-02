@@ -34,13 +34,8 @@ namespace AdsAppView.Utility
 
         public async void GetUpdateAppInfo()
         {
-            string json = JsonConvert.SerializeObject(new UpdateAppInfo
-            {
-                app_id = Application.identifier,
-                store_id = _storeName.ToString(),
-            });
-
-            var updateInfoResponse = await _api.GetUpdatePopupInfo(Application.identifier, _storeName.ToString());
+            AppData newData = new() { app_id = Application.identifier, store_id = _storeName.ToString(), platform = "" };
+            var updateInfoResponse = await _api.GetUpdatePopupInfo("UpdateApp", "get-update-config", newData);
 
             if (updateInfoResponse.statusCode == UnityWebRequest.Result.Success)
             {
